@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="GothicHeading">
+        <item name="android:fontFamily">serif</item>
+        <item name="android:textColor">@color/gothic_gold</item>
+        <item name="android:textSize">24sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.08</item>
+    </style>
+
+    <style name="GothicSectionHeading">
+        <item name="android:textColor">@color/gothic_gold</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.06</item>
+    </style>
+
+    <style name="GothicBody">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textColor">@color/gothic_text_primary</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="GothicSecondaryText">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textColor">@color/gothic_text_secondary</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="GothicPrimaryButton">
+        <item name="android:background">@drawable/bg_button_primary</item>
+        <item name="android:textColor">@color/gothic_text_primary</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:paddingLeft">24dp</item>
+        <item name="android:paddingRight">24dp</item>
+    </style>
+
+    <style name="GothicSecondaryButton">
+        <item name="android:background">@drawable/bg_button_secondary</item>
+        <item name="android:textColor">@color/gothic_gold</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:paddingLeft">24dp</item>
+        <item name="android:paddingRight">24dp</item>
+    </style>
+
+    <style name="GothicDeleteButton">
+        <item name="android:background">@drawable/bg_button_delete</item>
+        <item name="android:textColor">@color/gothic_text_primary</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:paddingLeft">24dp</item>
+        <item name="android:paddingRight">24dp</item>
+    </style>
+
+    <style name="GothicInput">
+        <item name="android:background">@drawable/bg_input</item>
+        <item name="android:textColor">@color/gothic_text_primary</item>
+        <item name="android:textColorHint">@color/gothic_text_secondary</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:padding">16dp</item>
+        <item name="android:minHeight">52dp</item>
+    </style>
+</resources>

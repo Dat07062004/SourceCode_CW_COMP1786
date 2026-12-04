@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/addSessionRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    tools:context=".AddSessionActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:id="@+id/textAddSessionHeading"
+            style="@style/GothicHeading"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/add_session_heading" />
+
+        <TextView
+            android:id="@+id/textAddSessionEventName"
+            style="@style/GothicSecondaryText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="16dp"
+            android:background="@drawable/gothic_divider" />
+
+        <TextView
+            style="@style/GothicSectionHeading"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/session_name_label" />
+
+        <EditText
+            android:id="@+id/editSessionName"
+            style="@style/GothicInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:hint="@string/session_name_hint"
+            android:inputType="textCapWords"
+            android:importantForAutofill="no" />
+
+        <TextView
+            style="@style/GothicSectionHeading"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="@string/session_time_label" />
+
+        <EditText
+            android:id="@+id/editSessionTime"
+            style="@style/GothicInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:hint="@string/session_time_hint"
+            android:inputType="time"
+            android:focusable="false"
+            android:clickable="true"
+            android:cursorVisible="false"
+            android:importantForAutofill="no" />
+
+        <TextView
+            style="@style/GothicSectionHeading"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="@string/session_speaker_label" />
+
+        <EditText
+            android:id="@+id/editSessionSpeaker"
+            style="@style/GothicInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:hint="@string/session_speaker_hint"
+            android:inputType="textPersonName"
+            android:importantForAutofill="no" />
+
+        <TextView
+            style="@style/GothicSectionHeading"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="@string/session_room_label" />
+
+        <EditText
+            android:id="@+id/editSessionRoom"
+            style="@style/GothicInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:hint="@string/session_room_hint"
+            android:inputType="textCapWords"
+            android:importantForAutofill="no" />
+
+        <TextView
+            style="@style/GothicSectionHeading"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="@string/session_type_label" />
+
+        <Spinner
+            android:id="@+id/spinnerSessionType"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_input"
+            android:padding="12dp"
+            android:popupBackground="@color/gothic_surface" />
+
+        <TextView
+            style="@style/GothicSectionHeading"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="@string/session_description_label" />
+
+        <EditText
+            android:id="@+id/editSessionDescription"
+            style="@style/GothicInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:gravity="top|start"
+            android:hint="@string/session_description_hint"
+            android:inputType="textCapSentences|textMultiLine"
+            android:minLines="3"
+            android:maxLines="5"
+            android:importantForAutofill="no" />
+
+        <Button
+            android:id="@+id/buttonSaveSession"
+            style="@style/GothicPrimaryButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/save_session" />
+
+        <Button
+            android:id="@+id/buttonCancelSession"
+            style="@style/GothicSecondaryButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="@string/cancel" />
+    </LinearLayout>
+</ScrollView>

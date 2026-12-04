@@ -1,0 +1,248 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:EventManagerUser"
+             x:Class="EventManagerUser.MainPage"
+             Style="{StaticResource GothicContentPage}">
+
+    <Grid>
+        <Grid x:Name="ContentLayout"
+              Padding="12,8"
+              RowDefinitions="Auto,1,Auto,Auto,Auto,Auto,*"
+              RowSpacing="6"
+              IsVisible="False">
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+            <VerticalStackLayout Grid.Column="0" Spacing="3">
+                <Label Text="EVENT MANAGER"
+                       TextColor="{StaticResource Gold}"
+                       FontFamily="OpenSansSemibold"
+                       FontSize="12"
+                       CharacterSpacing="2" />
+                <Label Text="Discover Events"
+                       Style="{StaticResource HeadingLabel}"
+                       HorizontalTextAlignment="Start"
+                       SemanticProperties.HeadingLevel="Level1" />
+            </VerticalStackLayout>
+            <Button x:Name="RefreshButton"
+                    Grid.Column="1"
+                    Text="REFRESH"
+                    Style="{StaticResource GothicButton}"
+                    Padding="12,8"
+                    VerticalOptions="Center"
+                    Clicked="OnRefreshClicked" />
+        </Grid>
+
+        <BoxView Grid.Row="1"
+                 BackgroundColor="{StaticResource Gold}"
+                 HeightRequest="1"
+                 VerticalOptions="Center" />
+
+        <Grid Grid.Row="2" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+            <SearchBar x:Name="EventSearchBar"
+                       Grid.Column="0"
+                       Placeholder="Search events..."
+                       Style="{StaticResource GothicSearchBar}"
+                       TextChanged="OnSearchTextChanged" />
+            <Button x:Name="FiltersButton"
+                    Grid.Column="1"
+                    Text="FILTERS +"
+                    Style="{StaticResource GothicButton}"
+                    Padding="10,6"
+                    Clicked="OnToggleFiltersClicked" />
+        </Grid>
+
+        <Border x:Name="AdvancedFiltersLayout"
+                Grid.Row="3"
+                Style="{StaticResource GothicBorder}"
+                Padding="10,8"
+                IsVisible="False">
+            <VerticalStackLayout Spacing="6">
+                <Entry x:Name="EventDateSearchEntry"
+                       Placeholder="Date (dd/MM/yyyy)"
+                       Style="{StaticResource GothicEntry}"
+                       TextChanged="OnSearchTextChanged" />
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                    <Picker x:Name="EventTypePicker"
+                            Grid.Column="0"
+                            Title="All Types"
+                            SelectedIndexChanged="OnFilterChanged">
+                        <Picker.Items>
+                            <x:String>All Types</x:String>
+                            <x:String>Conference</x:String>
+                            <x:String>Workshop</x:String>
+                            <x:String>Seminar</x:String>
+                            <x:String>Social</x:String>
+                            <x:String>Other</x:String>
+                        </Picker.Items>
+                    </Picker>
+                    <Picker x:Name="EventStatusPicker"
+                            Grid.Column="1"
+                            Title="All Status"
+                            SelectedIndexChanged="OnFilterChanged">
+                        <Picker.Items>
+                            <x:String>All Status</x:String>
+                            <x:String>Upcoming</x:String>
+                            <x:String>Completed</x:String>
+                            <x:String>Cancelled</x:String>
+                        </Picker.Items>
+                    </Picker>
+                </Grid>
+                <Button Text="RESET FILTERS"
+                        Style="{StaticResource GothicButton}"
+                        HorizontalOptions="End"
+                        Padding="12,8"
+                        Clicked="OnResetFiltersClicked" />
+            </VerticalStackLayout>
+        </Border>
+
+        <Grid Grid.Row="4" ColumnDefinitions="*,*" ColumnSpacing="8">
+            <Button x:Name="AllEventsButton"
+                    Grid.Column="0"
+                    Text="ALL EVENTS"
+                    Style="{StaticResource GothicButton}"
+                    Clicked="OnAllEventsClicked" />
+            <Button x:Name="FavouritesButton"
+                    Grid.Column="1"
+                    Text="FAVOURITES"
+                    Style="{StaticResource GothicButton}"
+                    Clicked="OnFavouritesClicked" />
+        </Grid>
+
+        <Grid Grid.Row="5" ColumnDefinitions="Auto,*" ColumnSpacing="10">
+            <Label x:Name="EventCountLabel"
+                   Grid.Column="0"
+                   Style="{StaticResource SecondaryLabel}"
+                   Text="0 Events"
+                   VerticalOptions="Center" />
+            <HorizontalStackLayout Grid.Column="1"
+                                   HorizontalOptions="End"
+                                   VerticalOptions="Center"
+                                   Spacing="6">
+                <ActivityIndicator x:Name="RefreshActivityIndicator"
+                                   Color="{StaticResource Gold}"
+                                   IsVisible="False"
+                                   IsRunning="False"
+                                   HeightRequest="18"
+                                   WidthRequest="18" />
+                <Label x:Name="RefreshStatusLabel"
+                       Style="{StaticResource SecondaryLabel}"
+                       IsVisible="False"
+                       LineBreakMode="WordWrap"
+                       HorizontalTextAlignment="End" />
+            </HorizontalStackLayout>
+        </Grid>
+
+        <CollectionView x:Name="EventCollectionView"
+                        Grid.Row="6"
+                        SelectionMode="None">
+            <CollectionView.EmptyView>
+                <Border Style="{StaticResource GothicBorder}"
+                        HorizontalOptions="Fill"
+                        VerticalOptions="Center">
+                    <Label x:Name="EmptyStateLabel"
+                           Style="{StaticResource SecondaryLabel}"
+                           Text="No matching events found."
+                           HorizontalTextAlignment="Center" />
+                </Border>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="local:EventListItem">
+                    <Border Style="{StaticResource GothicBorder}"
+                            Margin="0,4">
+                        <VerticalStackLayout Spacing="10">
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                                <Label Grid.Column="0"
+                                       Text="{Binding Event.Name}"
+                                       Style="{StaticResource SubHeadline}"
+                                       HorizontalOptions="Start"
+                                       HorizontalTextAlignment="Start"
+                                       VerticalOptions="Center"
+                                       LineBreakMode="WordWrap" />
+                                <Label Grid.Column="1"
+                                       Text="{Binding Event.Status}"
+                                       FontFamily="OpenSansSemibold"
+                                       FontSize="13"
+                                       VerticalOptions="Center">
+                                    <Label.Triggers>
+                                        <DataTrigger TargetType="Label" Binding="{Binding Event.Status}" Value="Upcoming">
+                                            <Setter Property="TextColor" Value="{StaticResource Upcoming}" />
+                                        </DataTrigger>
+                                        <DataTrigger TargetType="Label" Binding="{Binding Event.Status}" Value="Completed">
+                                            <Setter Property="TextColor" Value="{StaticResource Completed}" />
+                                        </DataTrigger>
+                                        <DataTrigger TargetType="Label" Binding="{Binding Event.Status}" Value="Cancelled">
+                                            <Setter Property="TextColor" Value="{StaticResource Cancelled}" />
+                                        </DataTrigger>
+                                    </Label.Triggers>
+                                </Label>
+                            </Grid>
+
+                            <Grid ColumnDefinitions="Auto,*"
+                                  RowDefinitions="Auto,Auto,Auto"
+                                  ColumnSpacing="8"
+                                  RowSpacing="4">
+                                <Label Grid.Row="0" Grid.Column="0" Text="Date" Style="{StaticResource SecondaryLabel}" />
+                                <Label Grid.Row="0" Grid.Column="1" Text="{Binding Event.Date}" Style="{StaticResource NormalLabel}" />
+                                <Label Grid.Row="1" Grid.Column="0" Text="Location" Style="{StaticResource SecondaryLabel}" />
+                                <Label Grid.Row="1" Grid.Column="1" Text="{Binding Event.Location}" Style="{StaticResource NormalLabel}" LineBreakMode="WordWrap" />
+                                <Label Grid.Row="2" Grid.Column="0" Text="Organiser" Style="{StaticResource SecondaryLabel}" />
+                                <Label Grid.Row="2" Grid.Column="1" Text="{Binding Event.Organiser}" Style="{StaticResource NormalLabel}" LineBreakMode="WordWrap" />
+                            </Grid>
+
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                <Label Grid.Column="0"
+                                       Text="{Binding Event.Type}"
+                                       Style="{StaticResource SecondaryLabel}"
+                                       VerticalOptions="Center" />
+                                <Button Grid.Column="1"
+                                        Text="View Details"
+                                        Style="{StaticResource GothicButton}"
+                                        CommandParameter="{Binding Event}"
+                                        Clicked="OnViewDetailsClicked" />
+                            </Grid>
+                            <Button Text="{Binding FavouriteButtonText}"
+                                    Style="{StaticResource GothicButton}"
+                                    CommandParameter="{Binding Event.Id}"
+                                    Clicked="OnToggleFavouriteClicked" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        </Grid>
+
+        <Grid x:Name="LoadingLayout"
+              BackgroundColor="{StaticResource Background}"
+              IsVisible="True">
+            <VerticalStackLayout HorizontalOptions="Center"
+                                 VerticalOptions="Center"
+                                 Spacing="12">
+                <ActivityIndicator x:Name="LoadingIndicator"
+                                   Color="{StaticResource Gold}"
+                                   IsRunning="True" />
+                <Label Text="Loading events..."
+                       Style="{StaticResource SecondaryLabel}"
+                       HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+        </Grid>
+
+        <Grid x:Name="ErrorLayout"
+              BackgroundColor="{StaticResource Background}"
+              IsVisible="False">
+            <VerticalStackLayout HorizontalOptions="Center"
+                                 VerticalOptions="Center"
+                                 Padding="24"
+                                 Spacing="16">
+                <Label x:Name="LoadErrorLabel"
+                       Text="Unable to load events. Please check your internet connection."
+                       Style="{StaticResource NormalLabel}"
+                       TextColor="{StaticResource Error}"
+                       HorizontalTextAlignment="Center" />
+                <Button Text="RETRY"
+                        Style="{StaticResource GothicButton}"
+                        Clicked="OnRetryClicked" />
+            </VerticalStackLayout>
+        </Grid>
+    </Grid>
+</ContentPage>

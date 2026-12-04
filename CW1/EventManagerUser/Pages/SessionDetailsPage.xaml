@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="EventManagerUser.Pages.SessionDetailsPage"
+             Style="{StaticResource GothicContentPage}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20,16"
+                             Spacing="16">
+            <Button Text="Back to Event"
+                    Style="{StaticResource GothicButton}"
+                    HorizontalOptions="Start"
+                    Clicked="OnBackClicked" />
+
+            <VerticalStackLayout Spacing="8">
+                <Label Text="SESSION DETAILS"
+                       TextColor="{StaticResource Gold}"
+                       FontFamily="OpenSansSemibold"
+                       FontSize="12"
+                       CharacterSpacing="2" />
+                <BoxView BackgroundColor="{StaticResource Gold}"
+                         HeightRequest="1" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout x:Name="SessionLayout"
+                                 Spacing="16"
+                                 IsVisible="False">
+                <Border Style="{StaticResource GothicBorder}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Parent Event"
+                               Style="{StaticResource SecondaryLabel}" />
+                        <Label x:Name="ParentEventNameLabel"
+                               Style="{StaticResource SubHeadline}"
+                               HorizontalOptions="Start"
+                               HorizontalTextAlignment="Start"
+                               LineBreakMode="WordWrap" />
+                        <Label x:Name="ParentEventDateLabel"
+                               Style="{StaticResource NormalLabel}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource GothicBorder}">
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="{Binding Name}"
+                               Style="{StaticResource HeadingLabel}"
+                               HorizontalTextAlignment="Start"
+                               LineBreakMode="WordWrap"
+                               SemanticProperties.HeadingLevel="Level1" />
+                        <Grid ColumnDefinitions="Auto,*"
+                              RowDefinitions="Auto,Auto,Auto,Auto"
+                              ColumnSpacing="12"
+                              RowSpacing="10">
+                            <Label Grid.Row="0" Grid.Column="0" Text="Time" Style="{StaticResource SecondaryLabel}" />
+                            <Label Grid.Row="0" Grid.Column="1" Text="{Binding Time}" Style="{StaticResource NormalLabel}" />
+                            <Label Grid.Row="1" Grid.Column="0" Text="Speaker" Style="{StaticResource SecondaryLabel}" />
+                            <Label Grid.Row="1" Grid.Column="1" Text="{Binding Speaker}" Style="{StaticResource NormalLabel}" LineBreakMode="WordWrap">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label" Binding="{Binding Speaker}" Value="">
+                                        <Setter Property="Text" Value="Not provided" />
+                                        <Setter Property="TextColor" Value="{StaticResource SecondaryText}" />
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+                            <Label Grid.Row="2" Grid.Column="0" Text="Room" Style="{StaticResource SecondaryLabel}" />
+                            <Label Grid.Row="2" Grid.Column="1" Text="{Binding Room}" Style="{StaticResource NormalLabel}" LineBreakMode="WordWrap">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label" Binding="{Binding Room}" Value="">
+                                        <Setter Property="Text" Value="Not provided" />
+                                        <Setter Property="TextColor" Value="{StaticResource SecondaryText}" />
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+                            <Label Grid.Row="3" Grid.Column="0" Text="Session Type" Style="{StaticResource SecondaryLabel}" />
+                            <Label Grid.Row="3" Grid.Column="1" Text="{Binding Type}" Style="{StaticResource NormalLabel}" LineBreakMode="WordWrap" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource GothicBorder}">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Description"
+                               Style="{StaticResource SubHeadline}"
+                               HorizontalOptions="Start"
+                               HorizontalTextAlignment="Start" />
+                        <Label Text="{Binding Description}"
+                               Style="{StaticResource NormalLabel}"
+                               LineBreakMode="WordWrap">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label" Binding="{Binding Description}" Value="">
+                                    <Setter Property="Text" Value="Not provided" />
+                                    <Setter Property="TextColor" Value="{StaticResource SecondaryText}" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+
+            <Border x:Name="MissingSessionLayout"
+                    Style="{StaticResource GothicBorder}"
+                    IsVisible="False">
+                <Label Text="Session information is unavailable."
+                       Style="{StaticResource SecondaryLabel}"
+                       HorizontalTextAlignment="Center" />
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name">Event Manager Admin</string>
+    <string name="authorized_admin_uid">UGwJWfSDBdadu3vAH7XX9rmkabH3</string>
+    <string name="login_portal_subtitle">ADMIN PORTAL</string>
+    <string name="login_welcome">Welcome back</string>
+    <string name="login_description">Sign in to manage your events.</string>
+    <string name="login_email_label">Email</string>
+    <string name="login_email_hint">Enter your email</string>
+    <string name="login_password_label">Password</string>
+    <string name="login_password_hint">Enter your password</string>
+    <string name="login_show_password">Show password</string>
+    <string name="login_sign_in">SIGN IN</string>
+    <string name="login_signing_in">SIGNING IN</string>
+    <string name="login_authorized_footer">Authorized administrators only</string>
+    <string name="login_email_required">Please enter your email address.</string>
+    <string name="login_email_invalid">Please enter a valid email address.</string>
+    <string name="login_password_required">Please enter your password.</string>
+    <string name="login_invalid_credentials">The email or password is incorrect.</string>
+    <string name="login_network_error">Network error. Check your internet connection and try again.</string>
+    <string name="login_too_many_attempts">Too many attempts. Please wait and try again.</string>
+    <string name="login_access_denied">Access denied. This account is not an authorized administrator.</string>
+    <string name="login_failed">Sign in failed. Please try again.</string>
+    <string name="logout_title">Sign Out</string>
+    <string name="logout_confirmation">Are you sure you want to sign out?</string>
+    <string name="logout_action">SIGN OUT</string>
+    <string name="firebase_database_url" tools:ignore="Typos">https://eventmanagercw1-58cc2-default-rtdb.asia-southeast1.firebasedatabase.app</string>
+    <string name="firebase_upload_action">UPLOAD TO FIREBASE</string>
+    <string name="firebase_uploading">UPLOADING...</string>
+    <string name="firebase_upload_title">Upload to Firebase</string>
+    <string name="firebase_upload_confirmation">Upload or update %1$s and %2$s.\n\nFirebase events to delete: %3$s\nFirebase sessions to delete: %4$s\n\nContinue?</string>
+    <string name="firebase_sync_no_changes">Firebase is already up to date. No records needed changes.</string>
+    <string name="firebase_upload_success_title">Upload Complete</string>
+    <string name="firebase_upload_success">Synchronization successful.\n\nEvents uploaded or updated: %1$d\nSessions uploaded or updated: %2$d\nEvents deleted from Firebase: %3$d\nSessions deleted from Firebase: %4$d</string>
+    <string name="firebase_upload_network_error">Network error. Check your internet connection and try again.</string>
+    <string name="firebase_upload_local_read_error">Could not read the local events and sessions.</string>
+    <string name="firebase_upload_auth_error">Your administrator session is not valid. Please sign in again.</string>
+    <string name="firebase_upload_permission_error">Firebase denied the upload. Check the administrator account and database rules.</string>
+    <string name="firebase_upload_failed">Upload failed. Please try again.</string>
+    <string name="firebase_upload_read_error">Could not read the existing Firebase records. No cloud data was changed.</string>
+    <string name="firebase_sync_invalid_relationship">A local session has no matching event. Check the local database before synchronizing.</string>
+    <string name="qr_code">SESSION QR CODE</string>
+    <string name="qr_code_title">Session QR Code</string>
+    <string name="qr_code_failed">Could not generate the QR code. Please try again.</string>
+    <string name="session_qr_content">Event: %1$s\nEvent date: %2$s\nSession: %3$s\nTime: %4$s\nType: %5$s\nSpeaker: %6$s\nRoom: %7$s\nDescription: %8$s</string>
+    <string name="export_schedule">EXPORT CSV SCHEDULE</string>
+    <string name="csv_export_failed">Could not save the schedule CSV.</string>
+    <string name="csv_export_ready">Schedule CSV is ready to share.</string>
+    <string name="csv_share_title">Share Event Schedule</string>
+    <string name="main_heading">EVENT MANAGER</string>
+    <string name="main_subtitle">Chronicle of Events</string>
+    <string name="your_events">YOUR EVENTS</string>
+    <string name="event_count">0 events</string>
+    <string name="empty_events">No events yet. Add your first event.</string>
+    <string name="no_matching_events">No matching events found.</string>
+    <string name="event_search_hint">Search events...</string>
+    <string name="filters_collapsed">FILTERS  &#9660;</string>
+    <string name="filters_expanded">FILTERS  &#9650;</string>
+    <string name="event_date_filter_hint">Date (dd/MM/yyyy)</string>
+    <string name="event_organiser_filter_hint">Organiser</string>
+    <string name="session_search_hint">Search sessions&#8230;</string>
+    <string name="no_matching_sessions">No matching sessions found.</string>
+    <string name="all_types">All Types</string>
+    <string name="all_status">All Status</string>
+    <string name="reset_filters">RESET FILTERS</string>
+    <string name="add_event">ADD EVENT</string>
+    <string name="add_event_heading">ADD EVENT</string>
+    <string name="add_event_subtitle">Create a New Entry</string>
+    <string name="event_name_hint">Event name</string>
+    <string name="event_date_hint">Event date</string>
+    <string name="event_location_hint">Event location</string>
+    <string name="event_organiser_hint">Event organiser</string>
+    <string name="event_date_label">Date: </string>
+    <string name="event_location_label">Location: </string>
+    <string name="event_organiser_label">Organiser: </string>
+    <string name="event_name_label">Event name (Required)</string>
+    <string name="event_date_label_form">Event date (Required)</string>
+    <string name="event_location_label_form">Event location (Required)</string>
+    <string name="event_organiser_label_form">Event organiser (Required)</string>
+    <string name="event_type_label">Event type (Required)</string>
+    <string name="event_status_label">Event status (Required)</string>
+    <string name="event_description_label">Description (Optional)</string>
+    <string name="event_contact_email_label">Contact email (Optional)</string>
+    <string name="event_contact_phone_label">Contact phone (Optional)</string>
+    <string name="event_description_hint">Enter a description</string>
+    <string name="event_contact_email_hint">name@example.com</string>
+    <string name="event_contact_phone_hint">Phone number</string>
+    <string name="edit_event">EDIT EVENT</string>
+    <string name="update_event">UPDATE EVENT</string>
+    <string name="edit_button">EDIT</string>
+    <string name="delete_button">DELETE</string>
+    <string name="event_status_format">Status: %1$s</string>
+    <string name="event_date_format">Date: %1$s</string>
+    <string name="event_location_format">Location: %1$s</string>
+    <string name="event_organiser_format">Organiser: %1$s</string>
+    <string name="event_description_format">Description: %1$s</string>
+    <string name="event_contact_email_format">Contact email: %1$s</string>
+    <string name="event_contact_phone_format">Contact phone: %1$s</string>
+    <string name="confirm_event_title">Confirm Event Details</string>
+    <string name="confirm">Confirm</string>
+    <string name="edit">Edit</string>
+    <string name="not_provided">Not provided</string>
+    <string name="event_confirmation_details">Event Name: %1$s\nDate: %2$s\nLocation: %3$s\nOrganiser: %4$s\nType: %5$s\nStatus: %6$s\nDescription: %7$s\nContact Email: %8$s\nContact Phone: %9$s</string>
+    <string name="view_event_details">VIEW DETAILS</string>
+    <string name="event_not_found">The event could not be found.</string>
+    <string name="event_details_load_error">Database error: could not load event details.</string>
+    <string name="sessions_count_format">Sessions: %1$d</string>
+    <string name="delete_event_title">Delete Event</string>
+    <string name="confirm_delete_event">Are you sure you want to delete "%1$s"?</string>
+    <string name="event_delete_count_error">Database error: could not check the event sessions.</string>
+    <string name="event_details_format">Date: %1$s\nLocation: %2$s\nOrganiser: %3$s\nType: %4$s\nStatus: %5$s\nDescription: %6$s\nContact Email: %7$s\nContact Phone: %8$s</string>
+    <string name="manage_sessions">MANAGE SESSIONS</string>
+    <string name="sessions_for_event">Sessions for %1$s</string>
+    <string name="empty_sessions">No sessions for this event yet. Add the first session.</string>
+    <string name="add_session">ADD SESSION</string>
+    <string name="add_session_heading">ADD SESSION</string>
+    <string name="edit_session_heading">EDIT SESSION</string>
+    <string name="update_session">UPDATE SESSION</string>
+    <string name="session_parent_event">Event: %1$s</string>
+    <string name="session_event_not_found">The selected event could not be found.</string>
+    <string name="session_not_found">The selected session could not be found.</string>
+    <string name="session_name_label">Session name (Required)</string>
+    <string name="session_name_hint">Session name</string>
+    <string name="session_time_label">Time (Required)</string>
+    <string name="session_time_hint">Select time</string>
+    <string name="session_speaker_label">Speaker (Optional)</string>
+    <string name="session_speaker_hint">Speaker name</string>
+    <string name="session_room_label">Room (Optional)</string>
+    <string name="session_room_hint">Room or location</string>
+    <string name="session_type_label">Session type (Required)</string>
+    <string name="session_description_label">Description (Optional)</string>
+    <string name="session_description_hint">Enter a description</string>
+    <string name="save_session">SAVE SESSION</string>
+    <string name="session_name_required">Please enter the session name.</string>
+    <string name="session_time_required">Please select a session time.</string>
+    <string name="session_time_invalid">Please select a valid time in HH:mm format.</string>
+    <string name="session_type_required">Please select a session type.</string>
+    <string name="session_saved">Session added successfully.</string>
+    <string name="session_updated">Session updated successfully.</string>
+    <string name="session_save_failed">Could not save the session. Please try again.</string>
+    <string name="session_database_save_error">Database error: could not save the session.</string>
+    <string name="delete_session_title">Delete Session</string>
+    <string name="confirm_delete_session">Are you sure you want to delete "%1$s"?</string>
+    <string name="session_deleted">Session deleted successfully.</string>
+    <string name="session_delete_failed">Could not delete the session. Please try again.</string>
+    <string name="session_database_delete_error">Database error: could not delete the session.</string>
+    <string name="session_database_load_error">Database error: could not load sessions.</string>
+    <string name="session_time_format">Time: %1$s</string>
+    <string name="session_speaker_format">Speaker: %1$s</string>
+    <string name="session_room_format">Room: %1$s</string>
+    <string name="session_type_format">Type: %1$s</string>
+    <string name="session_description_format">Description: %1$s</string>
+    <string name="save_event">SAVE EVENT</string>
+    <string name="cancel">Cancel</string>
+    <string name="back">Back</string>
+
+    <string-array name="event_statuses">
+        <item>Upcoming</item>
+        <item>Completed</item>
+        <item>Cancelled</item>
+    </string-array>
+
+    <string-array name="event_type_filters">
+        <item>@string/all_types</item>
+        <item>Conference</item>
+        <item>Workshop</item>
+        <item>Seminar</item>
+        <item>Social</item>
+        <item>Other</item>
+    </string-array>
+
+    <string-array name="event_status_filters">
+        <item>@string/all_status</item>
+        <item>Upcoming</item>
+        <item>Completed</item>
+        <item>Cancelled</item>
+    </string-array>
+
+    <string-array name="event_types">
+        <item>Select event type</item>
+        <item>Conference</item>
+        <item>Workshop</item>
+        <item>Seminar</item>
+        <item>Social</item>
+        <item>Other</item>
+    </string-array>
+
+    <string-array name="session_types">
+        <item>Select session type</item>
+        <item>Workshop</item>
+        <item>Presentation</item>
+        <item>Panel Discussion</item>
+        <item>Networking</item>
+        <item>Keynote</item>
+        <item>Others</item>
+    </string-array>
+
+    <plurals name="confirm_delete_event_with_sessions">
+        <item quantity="one">Deleting "%1$s" will also delete its %2$d session. Do you want to continue?</item>
+        <item quantity="other">Deleting "%1$s" will also delete its %2$d sessions. Do you want to continue?</item>
+    </plurals>
+
+    <plurals name="event_count">
+        <item quantity="one">%1$d event</item>
+        <item quantity="other">%1$d events</item>
+    </plurals>
+    <plurals name="firebase_event_count">
+        <item quantity="one">%1$d event</item>
+        <item quantity="other">%1$d events</item>
+    </plurals>
+    <plurals name="firebase_session_count">
+        <item quantity="one">%1$d session</item>
+        <item quantity="other">%1$d sessions</item>
+    </plurals>
+</resources>

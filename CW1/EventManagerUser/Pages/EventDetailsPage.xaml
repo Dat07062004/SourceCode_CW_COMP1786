@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:EventManagerUser.Models"
+             x:Class="EventManagerUser.Pages.EventDetailsPage"
+             Style="{StaticResource GothicContentPage}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20,16"
+                             Spacing="16">
+            <Button Text="Back to Events"
+                    Style="{StaticResource GothicButton}"
+                    HorizontalOptions="Start"
+                    Clicked="OnBackClicked" />
+
+            <VerticalStackLayout Spacing="8">
+                <Label Text="EVENT DETAILS"
+                       TextColor="{StaticResource Gold}"
+                       FontFamily="OpenSansSemibold"
+                       FontSize="12"
+                       CharacterSpacing="2" />
+                <BoxView BackgroundColor="{StaticResource Gold}"
+                         HeightRequest="1" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout x:Name="DetailsLayout"
+                                 Spacing="16">
+                <Border Style="{StaticResource GothicBorder}">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="{Binding Name}"
+                               Style="{StaticResource HeadingLabel}"
+                               HorizontalTextAlignment="Start"
+                               LineBreakMode="WordWrap"
+                               SemanticProperties.HeadingLevel="Level1" />
+                        <Label Text="{Binding Status}"
+                               FontFamily="OpenSansSemibold"
+                               FontSize="14">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label"
+                                             Binding="{Binding Status}"
+                                             Value="Upcoming">
+                                    <Setter Property="TextColor" Value="{StaticResource Upcoming}" />
+                                </DataTrigger>
+                                <DataTrigger TargetType="Label"
+                                             Binding="{Binding Status}"
+                                             Value="Completed">
+                                    <Setter Property="TextColor" Value="{StaticResource Completed}" />
+                                </DataTrigger>
+                                <DataTrigger TargetType="Label"
+                                             Binding="{Binding Status}"
+                                             Value="Cancelled">
+                                    <Setter Property="TextColor" Value="{StaticResource Cancelled}" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource GothicBorder}">
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="Event Information"
+                               Style="{StaticResource SubHeadline}"
+                               HorizontalOptions="Start"
+                               HorizontalTextAlignment="Start" />
+                        <Grid ColumnDefinitions="Auto,*"
+                              RowDefinitions="Auto,Auto,Auto,Auto"
+                              ColumnSpacing="12"
+                              RowSpacing="10">
+                            <Label Grid.Row="0" Grid.Column="0" Text="Date" Style="{StaticResource SecondaryLabel}" />
+                            <Label Grid.Row="0" Grid.Column="1" Text="{Binding Date}" Style="{StaticResource NormalLabel}" LineBreakMode="WordWrap" />
+                            <Label Grid.Row="1" Grid.Column="0" Text="Location" Style="{StaticResource SecondaryLabel}" />
+                            <Label Grid.Row="1" Grid.Column="1" Text="{Binding Location}" Style="{StaticResource NormalLabel}" LineBreakMode="WordWrap" />
+                            <Label Grid.Row="2" Grid.Column="0" Text="Organiser" Style="{StaticResource SecondaryLabel}" />
+                            <Label Grid.Row="2" Grid.Column="1" Text="{Binding Organiser}" Style="{StaticResource NormalLabel}" LineBreakMode="WordWrap" />
+                            <Label Grid.Row="3" Grid.Column="0" Text="Event Type" Style="{StaticResource SecondaryLabel}" />
+                            <Label Grid.Row="3" Grid.Column="1" Text="{Binding Type}" Style="{StaticResource NormalLabel}" LineBreakMode="WordWrap" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource GothicBorder}">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Description"
+                               Style="{StaticResource SubHeadline}"
+                               HorizontalOptions="Start"
+                               HorizontalTextAlignment="Start" />
+                        <Label Text="{Binding Description}"
+                               Style="{StaticResource NormalLabel}"
+                               LineBreakMode="WordWrap">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label"
+                                             Binding="{Binding Description}"
+                                             Value="">
+                                    <Setter Property="Text" Value="Not provided" />
+                                    <Setter Property="TextColor" Value="{StaticResource SecondaryText}" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource GothicBorder}">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Contact Information"
+                               Style="{StaticResource SubHeadline}"
+                               HorizontalOptions="Start"
+                               HorizontalTextAlignment="Start" />
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Contact Email"
+                                   Style="{StaticResource SecondaryLabel}" />
+                            <Label Text="{Binding ContactEmail}"
+                                   Style="{StaticResource NormalLabel}"
+                                   LineBreakMode="WordWrap">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label"
+                                                 Binding="{Binding ContactEmail}"
+                                                 Value="">
+                                        <Setter Property="Text" Value="Not provided" />
+                                        <Setter Property="TextColor" Value="{StaticResource SecondaryText}" />
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Contact Phone"
+                                   Style="{StaticResource SecondaryLabel}" />
+                            <Label Text="{Binding ContactPhone}"
+                                   Style="{StaticResource NormalLabel}"
+                                   LineBreakMode="WordWrap">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label"
+                                                 Binding="{Binding ContactPhone}"
+                                                 Value="">
+                                        <Setter Property="Text" Value="Not provided" />
+                                        <Setter Property="TextColor" Value="{StaticResource SecondaryText}" />
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource GothicBorder}">
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="Sessions"
+                               Style="{StaticResource SubHeadline}"
+                               HorizontalOptions="Start"
+                               HorizontalTextAlignment="Start" />
+                        <Label x:Name="SessionCountLabel"
+                               Style="{StaticResource SecondaryLabel}" />
+                        <Label x:Name="EmptySessionsLabel"
+                               Text="No sessions available for this event."
+                               Style="{StaticResource SecondaryLabel}"
+                               IsVisible="False" />
+                        <VerticalStackLayout x:Name="SessionItemsLayout" Spacing="10">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="models:Session">
+                                    <Border Style="{StaticResource GothicBorder}"
+                                            Padding="12">
+                                        <VerticalStackLayout Spacing="8">
+                                            <Label Text="{Binding Name}"
+                                                   Style="{StaticResource NormalLabel}"
+                                                   FontFamily="OpenSansSemibold"
+                                                   LineBreakMode="WordWrap" />
+                                            <Grid ColumnDefinitions="Auto,*"
+                                                  RowDefinitions="Auto,Auto,Auto"
+                                                  ColumnSpacing="8"
+                                                  RowSpacing="4">
+                                                <Label Grid.Row="0" Grid.Column="0" Text="Time" Style="{StaticResource SecondaryLabel}" />
+                                                <Label Grid.Row="0" Grid.Column="1" Text="{Binding Time}" Style="{StaticResource NormalLabel}" />
+                                                <Label Grid.Row="1" Grid.Column="0" Text="Speaker" Style="{StaticResource SecondaryLabel}" />
+                                                <Label Grid.Row="1" Grid.Column="1" Text="{Binding Speaker}" Style="{StaticResource NormalLabel}" LineBreakMode="WordWrap" />
+                                                <Label Grid.Row="2" Grid.Column="0" Text="Room" Style="{StaticResource SecondaryLabel}" />
+                                                <Label Grid.Row="2" Grid.Column="1" Text="{Binding Room}" Style="{StaticResource NormalLabel}" LineBreakMode="WordWrap" />
+                                            </Grid>
+                                            <Grid ColumnDefinitions="*,Auto"
+                                                  ColumnSpacing="8">
+                                                <Label Grid.Column="0"
+                                                       Text="{Binding Type}"
+                                                       Style="{StaticResource SecondaryLabel}"
+                                                       VerticalOptions="Center" />
+                                                <Button Grid.Column="1"
+                                                        Text="VIEW SESSION"
+                                                        Style="{StaticResource GothicButton}"
+                                                        CommandParameter="{Binding .}"
+                                                        Clicked="OnViewSessionClicked" />
+                                            </Grid>
+                                        </VerticalStackLayout>
+                                    </Border>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+
+            <Border x:Name="MissingEventLayout"
+                    Style="{StaticResource GothicBorder}"
+                    IsVisible="False">
+                <Label Text="Event information is unavailable."
+                       Style="{StaticResource SecondaryLabel}"
+                       HorizontalTextAlignment="Center" />
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

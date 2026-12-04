@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "823543312348",
+    "firebase_url": "https://eventmanagercw1-58cc2-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "eventmanagercw1-58cc2",
+    "storage_bucket": "eventmanagercw1-58cc2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:823543312348:android:d6d7e76c065fe732996919",
+        "android_client_info": {
+          "package_name": "com.example.eventmanageradmin"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDCBiM5NKQ1mpJeMib6TKrhk0UUfhW3KDw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
